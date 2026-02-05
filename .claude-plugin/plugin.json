@@ -1,0 +1,11 @@
+{
+  "name": "rainforest",
+  "version": "1.11.0",
+  "description": "RainforestQA testing service, CLI and API reference",
+  "author": {
+    "name": "Dai",
+    "url": "https://github.com/daig"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/daig/claude-rainforestqa-plugin"
+}

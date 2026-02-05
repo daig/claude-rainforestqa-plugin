@@ -1,0 +1,226 @@
+# Mapping of help documentation to OpenAPI paths
+#
+# This file maps local markdown documentation files to the API paths they
+# are relevant to. Used to add externalDocs and x-related-docs to the
+# unified OpenAPI specification.
+#
+# Structure:
+#   api_paths:
+#     <path_prefix>:
+#       primary: <most relevant doc>
+#       related: [<additional relevant docs>]
+#
+#   general:
+#     - docs that apply to the API as a whole
+#
+# All paths are relative to: plugins/rainforest/skills/rainforest/docs/
+
+general:
+  # These docs provide general API/CLI context applicable across all endpoints
+  - file: developer-tools/the-rainforest-api.md
+    description: General API overview and authentication
+  - file: developer-tools/the-rainforest-cli.md
+    description: CLI overview (uses API under the hood)
+  - file: developer-tools/rainforest-cli-for-continuous-integration.md
+    description: CI/CD integration patterns
+  - file: setup/which-ip-addresses-do-rainforest-tests-come-from.md
+    description: IP addresses for firewall whitelisting
+
+api_paths:
+  /1/callback:
+    description: Webhook callback endpoints for run notifications
+    primary:
+      file: developer-tools/using-webhooks.md
+      description: Complete webhook setup guide - simple vs advanced, callback flow, IP addresses
+    related: []
+
+  /1/clients:
+    description: Account details - name, billing, timezone, api_token, available_browsers
+    # No external docs needed - endpoint is self-documenting CRUD
+    # Fields: name, billing_email, timezone, default_execution_method (PUT)
+    # concurrent_tester_limit is read-only, not configurable via API
+    primary: null
+    related:
+      - file: developer-tools/the-rainforest-api.md
+        description: General API authentication and token management
+
+  /1/connections:
+    description: Rainforest Direct Connect for private network access
+    primary:
+      file: developer-tools/using-rainforest-direct-connect.md
+      description: Direct Connect setup, use cases, and limitations
+    related:
+      - file: test-execution/running-tests-from-the-cli.md
+        description: CLI run command shows connection_id usage
+
+  /1/credit_cards:
+    description: Billing and payment methods
+    # Note: No ideal primary doc exists - billing-settings.md is tangentially related
+    primary: null
+    related:
+      - file: administration/billing-settings.md
+        description: General billing configuration (UI-focused)
+
+  /1/environments:
+    description: Testing environment configuration
+    primary:
+      file: configuration/how-to-configure-a-testing-environment.md
+      description: Environment setup for deployment pipelines
+    related:
+      - file: setup/setting-up-sites-and-environments.md
+        description: Sites and environments overview
+      - file: developer-tools/using-webhooks.md
+        description: Webhook integration for environment setup
+
+  /1/features:
+    description: Feature-based test organization
+    primary:
+      file: test-management/how-to-create-and-manage-a-feature.md
+      description: Creating and managing features
+    related:
+      - file: test-management/organizing-tests-by-feature.md
+        description: Feature organization concepts
+      - file: test-management/how-to-manage-tests-in-a-feature.md
+        description: Adding/removing tests from features
+      - file: test-management/feature-best-practices.md
+        description: Best practices for feature organization
+
+  /1/folders:
+    description: Saved filters (smart folders)
+    primary:
+      file: test-management/creating-saved-filters-with-complex-tag-conditions.md
+      description: Advanced filter conditions via API (explicitly documents API usage)
+    related:
+      - file: test-management/how-to-create-a-saved-filter.md
+        description: Basic saved filter creation (UI-focused)
+      - file: test-management/organizing-tests-by-saved-filter.md
+        description: Saved filter concepts
+      - file: test-management/saved-filter-best-practices.md
+        description: Best practices for saved filters
+
+  /1/generators:
+    description: Tabular test data (generators/variables) - CRUD operations
+    # No external docs needed - standard CRUD endpoint
+    # dynamic-data.md explains the concept but is UI-focused (CSV uploads via web interface)
+    # API provides: list/create/update/delete generators and rows
+    primary: null
+    related:
+      - file: configuration/dynamic-data.md
+        description: Conceptual overview of dynamic data (UI-focused)
+      - file: configuration/using-test-data.md
+        description: Test data overview
+
+  /1/on_premise_crowd:
+    description: On-premise tester CRUD - list, create, delete testers
+    # No external docs needed - simple CRUD for tester account management
+    # Docs explain conceptual setup but don't cover API operations
+    primary: null
+    related:
+      - file: test-execution/how-to-run-a-test-using-your-on-prem-crowd.md
+        description: Conceptual guide to on-prem testing
+      - file: test-execution/testing-with-your-on-prem-crowd.md
+        description: On-prem crowd overview
+
+  /1/run_groups:
+    description: Run group management and scheduling
+    primary:
+      file: test-management/how-to-create-and-manage-a-run-group.md
+      description: Creating and configuring run groups
+    related:
+      - file: test-management/organizing-tests-by-run-group.md
+        description: Run group concepts
+      - file: test-execution/running-tests-using-schedules-and-run-groups.md
+        description: Scheduling and executing run groups
+
+  /1/runs:
+    description: Test run execution and management
+    primary:
+      file: test-execution/running-tests-from-the-cli.md
+      description: CLI commands for running tests (maps to API parameters)
+    related:
+      - file: test-execution/how-to-run-a-test-using-the-automation-service.md
+        description: Automation service execution
+      - file: test-execution/how-to-run-tests-using-the-tester-community.md
+        description: Tester community execution
+      - file: developer-tools/using-webhooks.md
+        description: Webhook notifications for runs
+      - file: test-execution/test-retries.md
+        description: Automatic test retry behavior
+    # Note: methods-for-executing-tests.md REMOVED - just an index page
+    # working-with-automation-service-results.md moved to /1/test_results
+
+  /1/site_environments:
+    description: Site-to-environment URL mappings
+    primary:
+      file: setup/setting-up-sites-and-environments.md
+      description: Configuring site URLs per environment
+    related: []
+    # Note: configuring-web-apps-for-testing.md REMOVED - stub file with no value
+
+  /1/sites:
+    description: Site (web application) configuration
+    primary:
+      file: setup/setting-up-sites-and-environments.md
+      description: Site setup and management
+    related:
+      - file: configuration/how-to-configure-a-web-app-for-testing.md
+        description: Detailed web app setup
+    # Note: configuring-web-apps-for-testing.md REMOVED - stub file with no value
+
+  /1/tags:
+    description: Tag listing and deletion - simple read/delete operations
+    # No external docs needed - trivial endpoint (list tags, delete tag by name)
+    # Tags are created implicitly when added to tests via /1/tests endpoint
+    primary: null
+    related:
+      - file: test-management/how-to-create-and-remove-a-tag.md
+        description: Tag management concepts (UI-focused)
+      - file: test-management/organizing-tests-by-tag.md
+        description: Tag organization concepts
+
+  /1/test_results:
+    description: List test results - filter by priority, result status, run_group, etc.
+    # No external docs needed - query endpoint for fetching results
+    # Note: `category` param is app/site test type, NOT failure categorization!
+    # how-to-categorize-failures.md was WRONG - that's about UI failure triage
+    primary: null
+    related:
+      - file: results/working-with-automation-service-results.md
+        description: Understanding automation results
+      - file: results/working-with-tester-community-results.md
+        description: Understanding tester community results
+
+  /1/tests:
+    description: Test CRUD - list, create, update, delete tests
+    # No external docs needed - standard CRUD with well-documented schema
+    # API fields: title, instructions, priority, owner_id, tags, browsers, etc.
+    # All available docs are UI-focused walkthroughs, not API references
+    primary: null
+    related:
+      - file: test-management/adding-priority-to-tests.md
+        description: Test priority concepts (P1/P2/P3)
+      - file: test-management/adding-a-test-owner-to-a-test.md
+        description: Test ownership concepts
+      - file: test-management/archiving-tests-and-reusable-snippets.md
+        description: Archiving and managing test lifecycle
+
+  /1/users:
+    description: User and team management
+    primary:
+      file: administration/managing-team-members-and-team-name.md
+      description: Team member management
+    related:
+      - file: administration/profile-settings.md
+        description: User profile settings
+    # Note: configuring-saml-sso.md REMOVED - tangential to user API operations
+
+  /1/vm_stack:
+    description: List IP addresses that Rainforest VMs use for test traffic
+    primary:
+      file: setup/which-ip-addresses-do-rainforest-tests-come-from.md
+      description: IP addresses for firewall whitelisting, geolocation options
+    related:
+      - file: setup/executing-tests-using-specific-geolocations.md
+        description: Routing tests through specific geographic locations
+    # Note: Previous mapping was WRONG - endpoint name "vm_stack" is misleading
+    # The API returns IP addresses, NOT browser/platform configuration
